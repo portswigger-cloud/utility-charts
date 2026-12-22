@@ -24,6 +24,9 @@ spec:
         name: {{ $config.podMonitor.basicAuth.password.name }}
         key: {{ $config.podMonitor.basicAuth.password.key }}
     {{ end }}
+    {{- with $config.podMonitor.metricRelabelings }}
+    metricRelabelings: {{- toYaml . | nindent 6 }}
+    {{- end }}
   selector:
     matchLabels: {{ toYaml $config.labelSelector | nindent 6}}
 {{- end }}

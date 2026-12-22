@@ -19,3 +19,8 @@ pods:
   #       password:
   #         name: secret-name
   #         key: username
+  #     # Optional relabelling applied to scraped samples, e.g. to drop series:
+  #     metricRelabelings:
+  #       - sourceLabels: [__name__]
+  #         regex: traefik_router_request_duration_seconds_.*
+  #         action: drop

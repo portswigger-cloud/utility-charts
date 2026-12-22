@@ -36,6 +36,28 @@ tests:
       value:
         app.kubernetes.io/instance: traefik-ingress
         app.kubernetes.io/name: traefik
+- it: should add metricRelabelings to the endpoint when configured
+  values:
+  - ./values/single.yaml
+  set:
+    pods.traefik.podMonitor.metricRelabelings:
+    - sourceLabels: [__name__]
+      regex: traefik_router_request_duration_seconds_.*
+      action: drop
+  asserts:
+  - hasDocuments:
+      count: 1
+  - equal:
+      path: spec.podMetricsEndpoints
+      value:
+      - interval: 15s
+        path: /metrics
+        port: "9100"
+        metricRelabelings:
+        - sourceLabels:
+          - __name__
+          regex: traefik_router_request_duration_seconds_.*
+          action: drop
 - it: should create a PodMonitor resource with auth when configured with auth
   values:
     - ./values/auth.yaml
