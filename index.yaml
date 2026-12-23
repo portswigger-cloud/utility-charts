@@ -364,6 +364,20 @@ entries:
   grafana-agent-resources:
   - apiVersion: v2
     appVersion: 0.0.0
+    created: "2026-12-23T09:10:14.97146979Z"
+    description: A Helm chart for creating PodLogs and PodMonitors for releases that
+      don't support them in their own chart.
+    digest: eb0f5b6aabafca50cb3bcc817d0ada8485ea41929ec05537f4e3ac38b5e362db
+    keywords:
+    - PodLogs
+    - PodMonitors
+    name: grafana-agent-resources
+    type: application
+    urls:
+    - https://github.com/portswigger-cloud/utility-charts/releases/download/grafana-agent-resources-0.0.1-alpha.9/grafana-agent-resources-0.0.1-alpha.9.tgz
+    version: 0.0.1-alpha.9
+  - apiVersion: v2
+    appVersion: 0.0.0
     created: "2024-11-08T14:05:14.132029492Z"
     description: A Helm chart for creating PodLogs and PodMonitors for releases that
       don't support them in their own chart.
@@ -499,4 +513,4 @@ entries:
     urls:
     - https://github.com/portswigger-cloud/utility-charts/releases/download/rds-ca-certs-0.0.1/rds-ca-certs-0.0.1.tgz
     version: 0.0.1
-generated: "2025-05-06T12:27:21.824068685Z"
+generated: "2026-12-23T09:10:14.971632424Z"
