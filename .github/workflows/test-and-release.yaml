@@ -27,11 +27,15 @@ jobs:
         uses: mamezou-tech/setup-helmfile@v1.2.0
         with:
           helmfile-version: "v0.150.0"
-          helm-version: "v3.11.0"
+          # Helm 3.19+ reads the platformHooks key that current plugin.yaml files use.
+          helm-version: "v3.22.2"
           kubectl-version: "1.24.7"
           kubectl-release-date: "2022-10-31"
+          # Lint and test need only helm-unittest. The default helm-diff (from master)
+          # and helm-s3 plugins aren't used here.
+          install-helm-plugins: "no"
           additional-helm-plugins: >-
-            https://github.com/helm-unittest/helm-unittest
+            https://github.com/helm-unittest/helm-unittest --version v1.1.2
 
       - name: Lint
         run: helm lint charts/*/
